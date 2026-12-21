@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nouveau prêt | Prêt de matériel</title>
+</head>
+<body>
+  <header>
+    <h1>Prêt de matériel</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="liste.html">Équipements</a>
+      <a href="formulaire.html">Nouveau prêt</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Nouveau prêt</h2>
+    <form action="#" method="post">
+
+      <label for="emprunteur">Nom de l'emprunteur</label>
+      <input type="text" id="emprunteur" name="emprunteur" required>
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="equipement">Équipement</label>
+      <select id="equipement" name="equipement" required>
+        <option value="">Choisir un équipement</option>
+        <option value="VP-001">Vidéoprojecteur</option>
+        <option value="PC-001" disabled>Ordinateur portable (prêté)</option>
+        <option value="AP-001" disabled>Appareil photo (en panne)</option>
+        <option value="EN-001">Enceinte portable</option>
+      </select>
+
+      <label for="date_sortie">Date de sortie</label>
+      <input type="date" id="date_sortie" name="date_sortie" required>
+
+      <label for="date_retour">Retour prévu</label>
+      <input type="date" id="date_retour" name="date_retour" required>
+
+      <label for="remarques">Remarques</label>
+      <textarea id="remarques" name="remarques" rows="3"></textarea>
+
+      <button type="submit">Enregistrer le prêt</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2026 ITUniversity</p>
+  </footer>
+</body>
+</html>
