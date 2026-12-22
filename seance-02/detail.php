@@ -1,9 +1,40 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+$equipement = false;
+$prets = [];
+
+if ($id) {
+    $pdo = connecter();
+
+    $requete = $pdo->prepare('SELECT * FROM equipements WHERE id = ?');
+    $requete->execute([$id]);
+    $equipement = $requete->fetch();
+}
+
+if ($equipement) {
+    $requete = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = ? ORDER BY date_sortie DESC, id DESC');
+    $requete->execute([$id]);
+    $prets = $requete->fetchAll();
+} else {
+    http_response_code(404);
+}
+
+$couleurs = ['Disponible' => 'success', 'Prêté' => 'warning', 'En panne' => 'danger'];
+
+// 2026-11-12 devient 12/11/2026
+function dateFr(string $date): string
+{
+    return date('d/m/Y', strtotime($date));
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VP-001 · Vidéoprojecteur | Prêt de matériel</title>
+  <title><?= $equipement ? e($equipement['reference'] . ' · ' . $equipement['designation']) : 'Équipement introuvable' ?> | Prêt de matériel</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
@@ -36,22 +67,47 @@
   <main class="container my-4 flex-grow-1">
     <p><a href="liste.php">← Retour à la liste</a></p>
 
-    <div class="card mb-4">
-      <div class="card-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-          <h1 class="h3 mb-0">VP-001 · Vidéoprojecteur</h1>
-          <span class="badge text-bg-success">Disponible</span>
-        </div>
-        <p>Salle B12 · acheté en 2023</p>
-        <a class="btn btn-primary" href="formulaire.php?ref=VP-001">Emprunter</a>
-      </div>
-    </div>
+    <?php if (!$equipement): ?>
+      <h1 class="mb-4">Équipement introuvable</h1>
+      <div class="alert alert-danger" role="alert">Aucun équipement ne correspond à cette adresse.</div>
+    <?php else: ?>
+      <?php if (isset($_GET['ok'])): ?>
+        <div class="alert alert-success" role="status">Le prêt est enregistré.</div>
+      <?php endif; ?>
 
-    <h2 class="h4">Historique des prêts</h2>
-    <ul>
-      <li>Rakoto · 12/11 → 14/11</li>
-      <li>Rasoa · 03/11 → 05/11</li>
-    </ul>
+      <div class="card mb-4">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h1 class="h3 mb-0"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h1>
+            <span class="badge text-bg-<?= $couleurs[$equipement['etat']] ?>"><?= e($equipement['etat']) ?></span>
+          </div>
+          <?php if ($equipement['etat'] === 'Disponible'): ?>
+            <a class="btn btn-primary" href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>">Emprunter</a>
+          <?php endif; ?>
+        </div>
+      </div>
+
+      <h2 class="h4">Historique des prêts</h2>
+      <?php if (!$prets): ?>
+        <p>Aucun prêt pour le moment.</p>
+      <?php else: ?>
+        <ul>
+          <?php foreach ($prets as $pret): ?>
+            <li class="mb-2">
+              <?= e($pret['emprunteur']) ?> · <?= dateFr($pret['date_sortie']) ?> → <?= dateFr($pret['date_retour_prevue']) ?> ·
+              <?php if ($pret['date_retour_effective'] !== null): ?>
+                rendu le <?= dateFr($pret['date_retour_effective']) ?>
+              <?php else: ?>
+                <strong>en cours</strong>
+              <?php endif; ?>
+              <?php if ($pret['remarques'] !== null): ?>
+                <br><small class="text-body-secondary"><?= e($pret['remarques']) ?></small>
+              <?php endif; ?>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
+    <?php endif; ?>
   </main>
 
   <footer class="border-top py-3 text-center text-body-secondary">

@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
             $pdo->commit();
 
-            header('Location: liste.php');
+            header('Location: detail.php?id=' . (int) $saisie['equipement'] . '&ok=1');
             exit;
         }
 
