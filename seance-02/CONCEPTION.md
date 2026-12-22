@@ -24,3 +24,5 @@ Les pages de la séance 1 deviennent dynamiques : une base SQLite, lue et modifi
 - Le message de confirmation revient si on actualise la page, mais rien n'est enregistré deux fois.
 - L'état d'un équipement et ses prêts en cours disent la même chose à deux endroits : ils doivent toujours être modifiés ensemble.
 - Les mêmes requêtes SQL sont écrites dans plusieurs pages.
+- La recherche ignore la casse, sauf pour les lettres accentuées (« CAMÉRA » ne trouve pas « Caméra ») : c'est le comportement de `LIKE` dans SQLite.
+- Un prêt daté dans le futur peut être rendu aujourd'hui, donc avant sa date de sortie.

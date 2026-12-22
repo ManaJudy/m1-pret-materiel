@@ -40,7 +40,9 @@ require __DIR__ . '/inc/header.php';
       <div class="alert alert-danger" role="alert">Aucun équipement ne correspond à cette adresse.</div>
     <?php else: ?>
       <?php if (isset($_GET['ok'])): ?>
-        <div class="alert alert-success" role="status">Le prêt est enregistré.</div>
+        <div class="alert alert-success" role="status">
+          <?= $_GET['ok'] === 'retour' ? 'Le retour est enregistré.' : 'Le prêt est enregistré.' ?>
+        </div>
       <?php endif; ?>
 
       <div class="card mb-4">
@@ -67,6 +69,10 @@ require __DIR__ . '/inc/header.php';
                 rendu le <?= dateFr($pret['date_retour_effective']) ?>
               <?php else: ?>
                 <strong>en cours</strong>
+                <form class="d-inline" action="retour.php" method="post">
+                  <input type="hidden" name="pret" value="<?= (int) $pret['id'] ?>">
+                  <button class="btn btn-sm btn-outline-primary ms-2" type="submit">Enregistrer le retour</button>
+                </form>
               <?php endif; ?>
               <?php if ($pret['remarques'] !== null): ?>
                 <br><small class="text-body-secondary"><?= e($pret['remarques']) ?></small>
