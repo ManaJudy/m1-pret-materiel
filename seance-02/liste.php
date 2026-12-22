@@ -1,3 +1,11 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+$couleurs = ['Disponible' => 'success', 'Prêté' => 'warning', 'En panne' => 'danger'];
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -43,22 +51,19 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>VP-001</td><td>Vidéoprojecteur</td><td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=VP-001">Voir</a></td>
-          </tr>
-          <tr>
-            <td>PC-001</td><td>Ordinateur portable</td><td><span class="badge text-bg-warning">Prêté</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=PC-001">Voir</a></td>
-          </tr>
-          <tr>
-            <td>AP-001</td><td>Appareil photo</td><td><span class="badge text-bg-danger">En panne</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=AP-001">Voir</a></td>
-          </tr>
-          <tr>
-            <td>EN-001</td><td>Enceinte portable</td><td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?ref=EN-001">Voir</a></td>
-          </tr>
+          <?php foreach ($equipements as $eq): ?>
+            <tr>
+              <td><?= e($eq['reference']) ?></td>
+              <td><?= e($eq['designation']) ?></td>
+              <td><span class="badge text-bg-<?= $couleurs[$eq['etat']] ?>"><?= e($eq['etat']) ?></span></td>
+              <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
+            </tr>
+          <?php endforeach; ?>
+          <?php if (!$equipements): ?>
+            <tr>
+              <td colspan="4">Aucun équipement</td>
+            </tr>
+          <?php endif; ?>
         </tbody>
       </table>
     </div>
