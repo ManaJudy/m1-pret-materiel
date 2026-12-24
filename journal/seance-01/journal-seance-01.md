@@ -59,7 +59,7 @@ Une ligne par étape, remplie pendant le travail.
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
-Le code des pages a été écrit par un assistant IA à partir de mes choix de conception. Il m'a présenté des options pour chaque point et j'ai tranché ; les décisions et leurs raisons sont dans `seance-01/CONCEPTION.md`.
+Le code a été écrit par moi et un assistant IA à partir de mes choix de conception. Il m'a présenté des options pour chaque point et j'ai tranché ; les décisions et leurs raisons sont dans `seance-01/CONCEPTION.md`.
 
 ### Échange n° 1
 
