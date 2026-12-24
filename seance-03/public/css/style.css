@@ -1,0 +1,96 @@
+/* Charte ITU (défi B). Ce fichier est chargé après Bootstrap :
+   à spécificité égale, c'est la dernière règle lue qui gagne. */
+
+/* Polices de la charte */
+@font-face {
+  font-family: "Fractul";
+  src: url("../fonts/Fractul-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aktiv Grotesk Corp";
+  src: url("../fonts/AktivGroteskCorp-Medium.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Aktiv Grotesk Corp";
+  src: url("../fonts/AktivGroteskCorp-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Couleurs de la charte et variables générales de Bootstrap.
+   Les versions -rgb servent aux classes comme bg-primary et aux liens. */
+:root {
+  --itu-bleu: #222e76;
+  --itu-bleu-fonce: #1a2359;
+  --itu-vert: #76b729;
+
+  --bs-primary: var(--itu-bleu);
+  --bs-primary-rgb: 34, 46, 118;
+  --bs-link-color-rgb: 34, 46, 118;
+  --bs-link-hover-color-rgb: 26, 35, 89;
+  --bs-body-font-family: "Aktiv Grotesk Corp", "Helvetica Neue", Arial, sans-serif;
+}
+
+h1,
+h2,
+.navbar-brand {
+  font-family: "Fractul", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+}
+
+/* Les boutons n'utilisent pas --bs-primary : ils ont leurs propres variables. */
+.btn-primary {
+  --bs-btn-bg: var(--itu-bleu);
+  --bs-btn-border-color: var(--itu-bleu);
+  --bs-btn-hover-bg: var(--itu-bleu-fonce);
+  --bs-btn-hover-border-color: var(--itu-bleu-fonce);
+  --bs-btn-active-bg: var(--itu-bleu-fonce);
+  --bs-btn-active-border-color: var(--itu-bleu-fonce);
+  --bs-btn-focus-shadow-rgb: 34, 46, 118;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--itu-bleu);
+  --bs-btn-border-color: var(--itu-bleu);
+  --bs-btn-hover-bg: var(--itu-bleu);
+  --bs-btn-hover-border-color: var(--itu-bleu);
+  --bs-btn-active-bg: var(--itu-bleu-fonce);
+  --bs-btn-active-border-color: var(--itu-bleu-fonce);
+  --bs-btn-focus-shadow-rgb: 34, 46, 118;
+}
+
+/* Ces couleurs sont écrites en dur dans Bootstrap, sans variable. */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--itu-bleu);
+  box-shadow: 0 0 0 0.25rem rgba(34, 46, 118, 0.25);
+}
+
+/* Le vert reste un accent : il ne porte jamais de texte blanc (contraste 2,4). */
+.navbar {
+  border-bottom: 4px solid var(--itu-vert);
+}
+
+/* L'attribut est nécessaire : Bootstrap utilise ce même sélecteur,
+   plus spécifique que .navbar seul. */
+.navbar[data-bs-theme="dark"] {
+  --bs-navbar-color: rgba(255, 255, 255, 0.8);
+}
+
+.navbar .nav-link.active {
+  text-decoration: underline;
+  text-decoration-color: var(--itu-vert);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
+}
+
+/* Le gras de la police est peu lisible à la petite taille des pastilles. */
+.badge {
+  --bs-badge-font-weight: 400;
+}
