@@ -20,5 +20,6 @@ L'application garde ses adresses et ses codes HTTP. `actions.php` est réparti e
 - Les modèles appellent directement `Database` : on ne peut pas les tester sans une vraie base SQLite.
 - `valider()` attend un tableau contenant tous les champs du formulaire.
 - Un équipement en panne ne peut pas être signalé depuis l'application, et un retour le remettrait à « Disponible ».
+- La règle des 14 jours ne vaut que pour les nouveaux prêts : celui de Hery, dans `schema.sql`, dure 19 jours.
 - `decompte()`, demandé par le TP, n'est encore affiché sur aucune page.
 - Le message de confirmation revient si on actualise la page, et il n'y a toujours aucune protection CSRF.
