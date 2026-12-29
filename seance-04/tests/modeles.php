@@ -71,6 +71,14 @@ try {
         count(Pret::valider(['date_sortie' => '2026-02-31'] + $valide)) === 1,
         "valider() refuse une date qui n'existe pas"
     );
+    verifier(
+        Pret::valider(['date_retour_prevue' => '2026-12-15'] + $valide) === [],
+        'valider() accepte un prêt de 14 jours'
+    );
+    verifier(
+        Pret::valider(['date_retour_prevue' => '2026-12-16'] + $valide) === ['Un prêt ne peut pas dépasser 14 jours.'],
+        'valider() refuse un prêt de 15 jours'
+    );
 
     // Enregistrement
     verifier(Pret::enregistrer($valide), 'enregistrer() réussit sur un équipement disponible');
