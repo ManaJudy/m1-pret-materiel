@@ -47,4 +47,21 @@ class Equipement
             'SELECT etat, COUNT(*) FROM equipements GROUP BY etat'
         )->fetchAll(PDO::FETCH_KEY_PAIR);
     }
+
+    // Passe l'équipement à « Prêté ». La condition sur l'état fait que, si deux personnes
+    // valident presque en même temps, une seule reçoit true.
+    public static function reserver(int $id): bool
+    {
+        $stmt = Database::connexion()->prepare(
+            "UPDATE equipements SET etat = 'Prêté' WHERE id = :id AND etat = 'Disponible'"
+        );
+        $stmt->execute([':id' => $id]);
+        return $stmt->rowCount() === 1;
+    }
+
+    public static function liberer(int $id): void
+    {
+        $stmt = Database::connexion()->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = :id");
+        $stmt->execute([':id' => $id]);
+    }
 }
