@@ -6,6 +6,9 @@ use DateTime;
 
 class Pret
 {
+    // Durée maximale d'un prêt, en jours
+    private const DUREE_MAX = 14;
+
     public static function trouver(int $id): array|false
     {
         $stmt = Database::connexion()->prepare('SELECT * FROM prets WHERE id = :id');
@@ -44,8 +47,13 @@ class Pret
             $erreurs[] = 'La date de retour prévue est manquante ou invalide.';
         }
         // Au format AAAA-MM-JJ, l'ordre des textes est aussi l'ordre des dates
-        if ($sortie_valide && $retour_valide && $valeurs['date_retour_prevue'] < $valeurs['date_sortie']) {
-            $erreurs[] = 'Le retour prévu ne peut pas être antérieur à la sortie.';
+        if ($sortie_valide && $retour_valide) {
+            $limite = date('Y-m-d', strtotime($valeurs['date_sortie'] . ' +' . self::DUREE_MAX . ' days'));
+            if ($valeurs['date_retour_prevue'] < $valeurs['date_sortie']) {
+                $erreurs[] = 'Le retour prévu ne peut pas être antérieur à la sortie.';
+            } elseif ($valeurs['date_retour_prevue'] > $limite) {
+                $erreurs[] = 'Un prêt ne peut pas dépasser ' . self::DUREE_MAX . ' jours.';
+            }
         }
 
         // ctype_digit : sans ce contrôle, (int) transformerait '1abc' en 1
