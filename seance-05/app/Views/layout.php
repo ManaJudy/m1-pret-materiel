@@ -1,5 +1,5 @@
 <?php
-// Mise en page commune. Reçoit de vue() : $titre, $chemin_courant et $contenu, le HTML déjà produit par la vue.
+// Mise en page commune. Reçoit de afficher() : $titre, $chemin_courant et $contenu, le HTML déjà produit par la vue.
 
 $menu = ['/equipements' => 'Équipements', '/prets/nouveau' => 'Nouveau prêt', '/prets/retards' => 'Retards'];
 
