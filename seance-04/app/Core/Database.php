@@ -19,4 +19,10 @@ class Database
 
         return self::$pdo;
     }
+
+    // Ferme la connexion ; sous Windows, un fichier SQLite ouvert ne peut pas être supprimé
+    public static function fermer(): void
+    {
+        self::$pdo = null;
+    }
 }
