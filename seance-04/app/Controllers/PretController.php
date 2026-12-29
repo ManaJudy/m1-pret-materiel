@@ -47,6 +47,11 @@ class PretController extends Controller
         $this->rediriger(url('/equipements/' . $pret['equipement_id'], $parametres));
     }
 
+    public function retards(): void
+    {
+        $this->vue('retards', ['prets' => Pret::enRetard()], 'Prêts en retard');
+    }
+
     // Affiche le formulaire, vide ou avec les valeurs saisies et les erreurs
     private function afficherFormulaire(array $saisie, array $erreurs = []): void
     {

@@ -80,6 +80,14 @@ try {
         'valider() refuse un prêt de 15 jours'
     );
 
+    // Retards : le prêt n° 3 devait être rendu le 2026-12-20
+    $retards = Pret::enRetard('2026-12-30');
+    verifier(
+        array_column($retards, 'id') === [3] && $retards[0]['jours_retard'] === 10,
+        "enRetard() renvoie le prêt n° 3 avec 10 jours de retard"
+    );
+    verifier(Pret::enRetard('2026-12-20') === [], "enRetard() ignore un prêt à rendre le jour même");
+
     // Enregistrement
     verifier(Pret::enregistrer($valide), 'enregistrer() réussit sur un équipement disponible');
     verifier(Equipement::trouver(1)['etat'] === 'Prêté', "enregistrer() passe l'équipement à « Prêté »");
@@ -93,6 +101,7 @@ try {
     verifier(Pret::rendre(3), 'rendre(3) réussit sur un prêt en cours');
     verifier(Equipement::estDisponible(2), "rendre(3) remet l'équipement à « Disponible »");
     verifier(Pret::trouver(3)['date_retour_effective'] === date('Y-m-d'), 'rendre(3) note la date du jour');
+    verifier(!in_array(3, array_column(Pret::enRetard('2026-12-30'), 'id')), 'enRetard() ignore un prêt rendu');
     verifier(!Pret::rendre(3), 'rendre(3) une deuxième fois renvoie false');
     verifier(!Pret::rendre(999), 'rendre(999) renvoie false');
 } finally {

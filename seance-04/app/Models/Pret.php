@@ -26,6 +26,27 @@ class Pret
         return $stmt->fetchAll();
     }
 
+    // Prêts non rendus dont le retour était prévu avant $jour (aujourd'hui par défaut),
+    // du plus ancien retard au plus récent, avec l'équipement et le nombre de jours de retard
+    public static function enRetard(?string $jour = null): array
+    {
+        $jour ??= date('Y-m-d');
+        $stmt = Database::connexion()->prepare(
+            'SELECT prets.*, equipements.reference, equipements.designation
+             FROM prets JOIN equipements ON equipements.id = prets.equipement_id
+             WHERE date_retour_effective IS NULL AND date_retour_prevue < :jour
+             ORDER BY date_retour_prevue, prets.id'
+        );
+        $stmt->execute([':jour' => $jour]);
+
+        $prets = [];
+        foreach ($stmt->fetchAll() as $pret) {
+            $pret['jours_retard'] = (new DateTime($pret['date_retour_prevue']))->diff(new DateTime($jour))->days;
+            $prets[] = $pret;
+        }
+        return $prets;
+    }
+
     // Renvoie la liste des erreurs, vide si le prêt est valide
     public static function valider(array $valeurs): array
     {

@@ -1,7 +1,7 @@
 <?php
 // Mise en page commune. Reçoit de vue() : $titre, $chemin_courant et $contenu, le HTML déjà produit par la vue.
 
-$menu = ['/equipements' => 'Équipements', '/prets/nouveau' => 'Nouveau prêt'];
+$menu = ['/equipements' => 'Équipements', '/prets/nouveau' => 'Nouveau prêt', '/prets/retards' => 'Retards'];
 
 // Une fiche (/equipements/3) garde « Équipements » actif
 $est_actif = fn (string $chemin): bool => str_starts_with($chemin_courant . '/', $chemin . '/');
