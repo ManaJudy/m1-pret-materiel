@@ -23,14 +23,18 @@ function afficher(string $gabarit, array $donnees = [], string $titre = ''): voi
     Flight::render('layout', ['titre' => $titre, 'chemin_courant' => $chemin_courant]);
 }
 
-// Affiche la page d'erreur avec le bon code HTTP, puis arrête le script
-function erreur(int $code, string $message): never
+// Efface ce qui était prêt à être envoyé : une page d'erreur doit être seule
+function effacer_affichage(): void
 {
-    // Ce qui était déjà affiché est effacé : la page d'erreur doit être seule
     while (ob_get_level() > 0) {
         ob_end_clean();
     }
+}
 
+// Affiche la page d'erreur avec le bon code HTTP, puis arrête le script
+function erreur(int $code, string $message): never
+{
+    effacer_affichage();
     ob_start();
     afficher('erreur', ['code' => $code, 'message' => $message], "Erreur $code");
     Flight::halt($code, ob_get_clean());

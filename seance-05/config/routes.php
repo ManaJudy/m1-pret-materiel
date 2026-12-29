@@ -23,3 +23,19 @@ Flight::map('methodNotFound', function (Route $route): void {
     Flight::response()->header('Allow', implode(', ', $route->methods));
     erreur(405, 'Méthode non autorisée pour cette adresse.');
 });
+
+// Exception non attrapée : le détail va dans le journal, jamais dans la page
+Flight::map('error', function (Throwable $exception): void {
+    $requete = Flight::request();
+    $detail = date('[Y-m-d H:i:s] ') . "$requete->method $requete->url\n$exception\n\n";
+    // Si data/ n'existe pas, le détail va dans le journal de PHP (le terminal avec php -S)
+    @error_log($detail, 3, JOURNAL_ERREURS) || error_log($detail);
+
+    try {
+        erreur(500, 'Une erreur est survenue. Réessayez plus tard.');
+    } catch (Throwable) {
+        // La panne vient de la mise en page elle-même
+        effacer_affichage();
+        Flight::halt(500, 'Une erreur est survenue. Réessayez plus tard.');
+    }
+});
