@@ -10,6 +10,13 @@ services:
       JOURNAL_ERREURS: php://stderr
     volumes:
       - donnees:/var/www/html/data
+    healthcheck:
+      # --fail : curl échoue si la page répond 400 ou plus
+      test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "http://localhost/"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
 
 volumes:
   donnees:
