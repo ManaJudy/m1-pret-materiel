@@ -1,0 +1,2 @@
+# Script lancé sous Linux : avec des fins de ligne Windows, le conteneur ne démarre pas
+*.sh text eol=lf
