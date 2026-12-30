@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      # Accessible depuis cette machine seulement : l'application n'a pas de connexion
+      - "127.0.0.1:8080:80"
+    environment:
+      DB_FILE: /var/www/html/data/pret.sqlite
+      # Les erreurs se lisent avec : docker compose logs web
+      JOURNAL_ERREURS: php://stderr
+    volumes:
+      - donnees:/var/www/html/data
+
+volumes:
+  donnees:
